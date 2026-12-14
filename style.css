@@ -1,0 +1,537 @@
+/* =========================================
+   1. 全局变量与设计系统 (浙江传媒学院视觉规范)
+   ========================================= */
+:root {
+  --cuz-red: #e61e3c;
+  --cuz-red-dark: #c0132e;
+  --cuz-red-soft: rgba(230, 30, 60, 0.08);
+  --cuz-red-light: #fff2f4;
+  --cuz-orange: #ff8c24;
+  --bg-page: #f5f6f8;
+  --bg-card: #ffffff;
+  --text-main: #181c24;
+  --text-sub: #5a6270;
+  --text-muted: #8c95a4;
+  --border-light: #e8ecf2;
+  --shadow-card: 0 6px 24px rgba(24, 28, 36, 0.04);
+  --shadow-hover: 0 16px 36px rgba(230, 30, 60, 0.12);
+  --radius-xl: 24px;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background-color: var(--bg-page);
+  /* 细腻的背景点阵纹理，提升设计感 */
+  background-image: radial-gradient(#dce1e8 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--text-main);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+  mix-blend-mode: multiply; /* 兼容白底图片 */
+}
+
+/* =========================================
+   2. 顶部导航栏 (防窄屏溢出优化)
+   ========================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: 88px; /* 高度从 70px 增加到 88px，给校徽更舒展的空间 */
+  padding: 0 4%;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(232, 236, 242, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand-logo img {
+  height: 64px; /* 校徽高度从 42px 放大到 64px，文字和波浪纹都会非常清晰 */
+  width: auto;
+  object-fit: contain;
+}
+.site-header nav ul {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.site-header nav a {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-sub);
+  padding: 6px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.site-header nav a:hover {
+  color: var(--cuz-red);
+  background: var(--cuz-red-soft);
+}
+
+/* =========================================
+   3. 核心分屏架构 (左侧固定 + 右侧内容流)
+   ========================================= */
+.main-layout {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 36px 4% 72px;
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 36px;
+  align-items: start;
+}
+
+/* =========================================
+   4. 左侧首屏主视觉卡片 (Hero Panel)
+   ========================================= */
+.hero-panel {
+  position: sticky;
+  top: 120px;
+  background: linear-gradient(160deg, #ffffff 0%, #fff6f7 65%, #ffecee 100%);
+  border: 1px solid rgba(230, 30, 60, 0.14);
+  border-radius: var(--radius-xl);
+  padding: 36px 28px;
+  text-align: center;
+  box-shadow: 0 14px 36px rgba(230, 30, 60, 0.08);
+  overflow: hidden;
+}
+
+/* 顶部浙传红橙渐变装饰条 */
+.hero-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--cuz-red) 0%, var(--cuz-orange) 100%);
+}
+
+/* 背景装饰光晕 */
+.hero-panel::after {
+  content: "";
+  position: absolute;
+  bottom: -60px;
+  right: -60px;
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle, rgba(230, 30, 60, 0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--cuz-red-soft);
+  color: var(--cuz-red);
+  border: 1px solid rgba(230, 30, 60, 0.2);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+}
+
+.hero-panel h1.motto-title {
+  font-size: 2.25rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--cuz-red) 20%, #b31229 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 3px;
+  margin-bottom: 14px;
+  line-height: 1.35;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-panel h1.motto-title span {
+  display: block;
+}
+
+.hero-panel .subtitle {
+  font-size: 0.9rem;
+  color: var(--text-sub);
+  line-height: 1.6;
+  max-width: 280px;
+  margin: 0 auto 24px;
+}
+
+.hero-mascot {
+  margin: 0 auto 24px;
+  width: 195px;
+  position: relative;
+  z-index: 1;
+  animation: floatMascot 3.4s ease-in-out infinite;
+}
+
+@keyframes floatMascot {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+.hero-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+.btn-start {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 230px;
+  padding: 14px 28px;
+  background: linear-gradient(135deg, var(--cuz-red) 0%, var(--cuz-red-dark) 100%);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px rgba(230, 30, 60, 0.28);
+}
+
+.btn-start:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 12px 26px rgba(230, 30, 60, 0.38);
+}
+
+.scroll-down {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.scroll-down:hover {
+  color: var(--cuz-red);
+}
+
+/* =========================================
+   5. 右侧四大功能模块 (Bento 现代化卡片流)
+   ========================================= */
+.modules-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.module-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  padding: 28px 32px;
+  box-shadow: var(--shadow-card);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  scroll-margin-top: 114px;
+  position: relative;
+  overflow: hidden;
+}
+
+.module-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(230, 30, 60, 0.28);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.card-header h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* 左侧红橙双色胶囊指示条 */
+.card-header h2::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 24px;
+  background: linear-gradient(180deg, var(--cuz-red), var(--cuz-orange));
+  border-radius: 999px;
+}
+
+.card-ip {
+  width: 96px;
+  height: auto;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.module-card:hover .card-ip {
+  transform: scale(1.12) rotate(4deg);
+}
+
+/* 若卡片内有多个 .sub-feature（如申请指南、宣讲会回顾），自动并排双列显示 */
+.module-card:has(.sub-feature:nth-of-type(2)) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 18px;
+}
+
+.module-card:has(.sub-feature:nth-of-type(2)) .card-header {
+  grid-column: 1 / -1; /* 标题栏横跨整行 */
+}
+
+.sub-feature {
+  background: var(--bg-page);
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.25s ease;
+}
+
+.sub-feature:hover {
+  background: var(--cuz-red-light);
+  border-color: rgba(230, 30, 60, 0.18);
+}
+
+.sub-feature h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--cuz-red);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sub-feature p {
+  font-size: 0.92rem;
+  color: var(--text-sub);
+  line-height: 1.6;
+}
+
+.btn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 14px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--cuz-red);
+}
+
+.btn-link:hover {
+  transform: translateX(5px);
+}
+
+/* =========================================
+   6. 页尾与趣味 IP 彩蛋 (Footer)
+   ========================================= */
+.site-footer {
+  background: #ffffff;
+  border-top: 1px solid var(--border-light);
+  padding: 48px 4% 32px;
+}
+
+.footer-content {
+  max-width: 1120px;
+  margin: 0 auto 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  background: linear-gradient(135deg, var(--bg-page) 0%, #fff5f6 100%);
+  border: 1px solid var(--border-light);
+  padding: 28px 36px;
+  border-radius: var(--radius-xl);
+}
+
+.footer-ip-easter-egg img {
+  width: 92px;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.footer-ip-easter-egg img:hover {
+  transform: rotate(-10deg) scale(1.1);
+}
+
+.contact-info h2 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.contact-info p {
+  font-size: 0.92rem;
+  color: var(--text-sub);
+  margin-bottom: 12px;
+}
+
+.contact-info ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--cuz-red);
+}
+
+.contact-info a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.copyright {
+  text-align: center;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+/* =========================================
+   7. 响应式适配 (兼顾 VS Code 窄分屏与手机端)
+   ========================================= */
+@media (max-width: 1080px) {
+  .main-layout {
+    grid-template-columns: 320px 1fr;
+    gap: 24px;
+  }
+
+  .site-header nav ul {
+    gap: 10px;
+  }
+
+  .site-header nav a {
+    font-size: 0.85rem;
+    padding: 5px 8px;
+  }
+}
+
+@media (max-width: 860px) {
+  .main-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .hero-panel {
+    position: static;
+    padding: 32px 24px;
+  }
+
+  .hero-panel h1 {
+    font-size: 3rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header nav {
+    display: none;
+  }
+
+  .module-card {
+    padding: 22px 20px;
+  }
+
+  /* 手机端恢复单列子卡片 */
+  .module-card:has(.sub-feature:nth-of-type(2)) {
+    grid-template-columns: 1fr;
+    row-gap: 14px;
+  }
+
+  .card-ip {
+    width: 78px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+    padding: 24px 20px;
+    gap: 16px;
+  }
+
+  .contact-info ul {
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+/* =========================================
+   8. 手机端转发阅读专项优化 (覆盖前面默认设置)
+   ========================================= */
+@media (max-width: 640px) {
+  .site-header {
+    height: 68px; /* 手机端导航栏恢复紧凑高度 */
+    justify-content: center; /* 手机端隐藏导航文字后，让校徽居中显示更大气 */
+  }
+
+  .brand-logo img {
+    height: 46px; /* 手机端校徽适中大小，既清晰又不会撑破屏幕 */
+  }
+
+  .main-layout {
+    padding: 20px 4% 48px;
+  }
+
+  .hero-panel {
+    padding: 28px 20px;
+  }
+
+  .hero-panel h1.motto-title {
+    font-size: 1.9rem; /* 手机端校训字号微调，保证四字一行不折行 */
+  }
+
+  .hero-mascot {
+    width: 165px; /* 手机端 IP 稍微缩小，让下方 START 按钮不用下滑就能直接看到 */
+    margin-bottom: 20px;
+  }
+
+  .module-card {
+    scroll-margin-top: 82px;
+  }
+}
