@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#11182f">
+<title>浙传 · 专业兴趣探索</title>
+<style>
+:root{
+  --navy:#11182f;--navy2:#1d2850;--purple:#7568e8;
+  --blue:#6ea8ff;--ink:#18213b;--muted:#77809a;
+  --line:#e8ebf3;--paper:#fff;--bg:#f4f6fb;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;font-family:Inter,-apple-system,BlinkMacSystemFont,
+  "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);
+  background:var(--bg);
+}
+button{font:inherit;cursor:pointer}
+.hero{
+  min-height:260px;padding:26px 22px 76px;color:white;position:relative;overflow:hidden;
+  background:radial-gradient(circle at 85% 15%,#5e64bd 0,transparent 32%),
+  linear-gradient(135deg,#11182f 0%,#202c58 58%,#403c83 100%);
+}
+.hero:before,.hero:after{
+  content:"";position:absolute;border:1px solid #ffffff20;border-radius:50%;
+  width:250px;height:250px;right:-85px;top:45px;
+}
+.hero:after{width:340px;height:340px;right:-130px;top:0}
+.nav{max-width:900px;margin:auto;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+.brand{font-weight:750;letter-spacing:1px;font-size:15px}
+.brand small{display:block;font-size:10px;letter-spacing:2px;color:#c5c9e8;font-weight:500;margin-top:4px}
+.navtag{font-size:12px;color:#dce1ff;border:1px solid #ffffff45;border-radius:30px;padding:7px 12px}
+.hero-copy{max-width:900px;margin:38px auto 0;position:relative;z-index:1}
+.eyebrow{font-size:11px;letter-spacing:3px;color:#c2caff;font-weight:700}
+.hero h1{font-size:clamp(30px,6vw,46px);line-height:1.15;margin:13px 0 12px;letter-spacing:1px}
+.hero p{font-size:14px;line-height:1.8;color:#d7dcf4;margin:0;max-width:520px}
+main{max-width:760px;margin:-48px auto 50px;padding:0 18px;position:relative;z-index:2}
+.panel{
+  background:var(--paper);border:1px solid #e9ecf5;border-radius:22px;
+  box-shadow:0 18px 55px #17234a12;padding:clamp(22px,5vw,42px);
+}
+.kicker{font-size:11px;letter-spacing:2px;font-weight:800;color:#7770d9}
+h2{font-size:25px;margin:12px 0 10px;letter-spacing:.2px}
+.intro{font-size:14px;line-height:1.85;color:#68728b;margin:0}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin:23px 0}
+.pill{font-size:12px;padding:8px 12px;border-radius:30px;background:#f1f2ff;color:#5e5ac4}
+.primary{
+  border:0;border-radius:12px;padding:14px 22px;color:white;font-weight:700;
+  background:linear-gradient(110deg,#655fe0,#8275ed);box-shadow:0 8px 20px #7568e83b;
+  transition:.2s;min-width:150px
+}
+.primary:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.secondary{border:1px solid var(--line);background:white;color:#5c6680;border-radius:12px;padding:13px 18px}
+.note{font-size:11px;color:#9299aa;line-height:1.7;margin-top:18px}
+.hide{display:none!important}
+.quiz-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
+.quiz-label{font-size:12px;color:#737c96;font-weight:650}
+.counter{font-size:12px;color:#7069d8;font-weight:750}
+.track{height:6px;background:#eff0f7;border-radius:20px;overflow:hidden;margin-bottom:32px}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#7168e6,#82a5ff);border-radius:20px;transition:width .3s}
+.q-number{font-size:12px;color:#898fa4;letter-spacing:1.5px;font-weight:750}
+.question{font-size:clamp(21px,4vw,27px);line-height:1.5;margin:12px 0 8px}
+.q-hint{font-size:13px;color:#9299aa;margin-bottom:24px}
+.options{display:grid;gap:12px}
+.option{
+  display:flex;align-items:center;gap:14px;width:100%;text-align:left;
+  border:1px solid #e8eaf2;background:#fff;border-radius:14px;padding:16px;
+  color:#303a56;transition:.18s;
+}
+.option:hover{border-color:#aaa4f0;background:#faf9ff}
+.option.selected{border:1.5px solid #7568e8;background:#f5f3ff;box-shadow:0 0 0 3px #7568e815}
+.opt-letter{
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:#f0f1f8;color:#707995;font-size:13px;font-weight:800;flex-shrink:0
+}
+.selected .opt-letter{background:#7568e8;color:white}
+.opt-text{font-size:14px;line-height:1.55}
+.quiz-actions{display:flex;justify-content:space-between;gap:12px;margin-top:28px}
+.quiz-actions button{min-width:115px}
+.result-top{text-align:center;padding:6px 0 22px}
+.result-icon{width:64px;height:64px;border-radius:20px;background:#f0efff;color:#7169df;display:grid;place-items:center;font-size:28px;margin:0 auto 18px}
+.result-type{font-size:12px;color:#7770d9;font-weight:800;letter-spacing:2px}
+.result-top h2{font-size:30px;margin:10px 0}
+.result-desc{font-size:14px;line-height:1.8;color:#727b93;max-width:480px;margin:auto}
+.result-box{background:#f8f8fd;border:1px solid #ececf6;border-radius:16px;padding:20px;margin:20px 0}
+.result-box h3{font-size:14px;margin:0 0 16px}
+.bar-row{margin:14px 0}
+.bar-label{display:flex;justify-content:space-between;font-size:12px;color:#5d6680;margin-bottom:8px}
+.bar{height:8px;border-radius:20px;background:#e9eaf3;overflow:hidden}
+.bar span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#7469e5,#8bb2ff)}
+.tags{display:flex;flex-wrap:wrap;gap:9px}
+.tag{background:#f0efff;color:#5f59c2;border-radius:30px;padding:9px 13px;font-size:12px}
+.disclaimer{font-size:11px;color:#9299aa;line-height:1.8;margin:18px 0}
+footer{text-align:center;color:#9ba2b3;font-size:11px;padding:0 18px 30px}
+@media(max-width:520px){
+ .hero{min-height:250px;padding-top:20px}
+ .hero-copy{margin-top:34px}
+ main{padding:0 12px}
+ .panel{border-radius:18px}
+ .option{padding:14px}
+ .quiz-actions button{min-width:0;flex:1}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <!-- 找到 quiz.html 的 <div class="nav"> 替換為以下內容 -->
+<div class="nav">
+  <div class="brand">浙传 · ZJCM<small>ZHEJIANG UNIVERSITY OF MEDIA AND COMMUNICATIONS</small></div>
+  <a href="index.html" class="navtag" style="text-decoration:none;">← 返回宣讲主页</a>
+</div>
+</header>
+
+
+<main>
+  <section class="panel" id="welcome">
+    <div class="kicker">MAJOR INTEREST TEST</div>
+    <h2>你的传媒兴趣画像</h2>
+    <p class="intro">你是否想过，自己更适合站在镜头前，还是在镜头后创造故事？更喜欢观察社会，还是策划一次有影响力的传播？通过以下小测试，探索值得你进一步了解的专业方向。</p>
+    <div class="meta">
+      <span class="pill">✦ 约 2–3 分钟</span>
+      <span class="pill">▤ 12 道选择题</span>
+      <span class="pill">◎ 即时生成结果</span>
+    </div>
+    <button class="primary" onclick="startQuiz()">开始探索 →</button>
+    <p class="note">温馨提示：本测试仅用于兴趣探索，不涉及专业能力评估或录取判断。请选择最符合自己真实想法的选项。</p>
+  </section>
+
+  <section class="panel hide" id="quiz">
+    <div class="quiz-head">
+      <span class="quiz-label">兴趣探索 · QUESTIONNAIRE</span>
+      <span class="counter" id="counter">01 / 12</span>
+    </div>
+    <div class="track"><div class="fill" id="progress"></div></div>
+    <div class="q-number" id="qNumber">QUESTION 01</div>
+    <h2 class="question" id="question"></h2>
+    <div class="q-hint">请选择最符合你想法的一项</div>
+    <div class="options" id="options"></div>
+    <div class="quiz-actions">
+      <button class="secondary" id="prevBtn" onclick="previousQuestion()">← 上一题</button>
+      <button class="primary" id="nextBtn" onclick="nextQuestion()" disabled>下一题 →</button>
+    </div>
+  </section>
+
+  <section class="panel hide" id="result">
+    <div class="result-top">
+      <div class="result-icon">✦</div>
+      <div class="result-type">YOUR INTEREST PROFILE</div>
+      <h2 id="resultTitle">视听影像创作型</h2>
+      <p class="result-desc" id="resultDesc">你对视觉表达与内容创作有较高兴趣。</p>
+    </div>
+    <div class="result-box">
+      <h3>兴趣方向概览</h3>
+      <div id="bars"></div>
+    </div>
+    <div class="result-box">
+      <h3>可以进一步了解的专业方向</h3>
+      <div class="tags" id="recommendations"></div>
+    </div>
+    <p class="disclaimer">本测评根据答题选择生成，仅用于帮助了解传媒相关专业方向，不代表个人实际能力、专业录取要求或未来职业发展。具体招生专业及报考条件以浙江传媒学院当年度官方招生信息为准。</p>
+    <button class="primary" onclick="restartQuiz()">重新测试 ↻</button>
+    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+      <button class="primary" onclick="restartQuiz()">重新测试 ↻</button>
+      <a href="index.html#guide" class="secondary" style="text-decoration:none; display:inline-flex; align-items:center;">查看对应专业招生指南 →</a>
+    </div>
+  </section>
+</main>
+<footer>浙江传媒学院招生宣传 · 专业兴趣探索体验</footer>
+
+<script>
+const questions = [
+ {q:"如果学校举办一场大型活动，你最想参与哪个环节？",o:["采访参与者，记录活动中的故事。","负责现场拍摄，留下精彩画面。","担任主持人，带动现场气氛。","设计宣传方案，吸引更多人参加。"]},
+ {q:"平时刷短视频时，什么内容最容易吸引你？",o:["社会热点、人物故事和新闻事件。","电影感画面、摄影作品和幕后制作。","有趣的口播、访谈和主持节目。","创意广告、品牌营销和流行趋势。"]},
+ {q:"如果让你独立完成一个作品，你更愿意选择？",o:["制作一篇有深度的专题报道。","拍摄并剪辑一部短片。","录制一段播客或主持节目。","策划一个完整的品牌宣传活动。"]},
+ {q:"你认为自己比较擅长哪方面？",o:["观察生活，发现值得讨论的问题。","通过画面、声音和镜头表达想法。","通过语言和情绪感染他人。","想出新颖的点子并组织执行。"]},
+ {q:"如果有机会参与一部短片的制作，你最想担任什么角色？",o:["编写故事背景、采访素材和相关资料。","摄影、灯光或后期剪辑。","演员、配音或出镜主持。","美术设计、视觉包装或创意策划。"]},
+ {q:"面对一个你不熟悉的社会热点，你通常会？",o:["查找资料，了解事件的来龙去脉。","关注相关视频和视觉资料。","与别人讨论，表达自己的观点。","思考如何把它转化为有创意的传播内容。"]},
+ {q:"如果让你经营一个校园账号，你最感兴趣的是？",o:["发布校园新闻、人物专访和校园故事。","制作高质量的校园影像和短视频。","出镜拍摄，制作互动性强的内容。","研究账号定位、受众和运营策略。"]},
+ {q:"下面哪种学习体验最吸引你？",o:["研究传播现象，分析媒体如何影响社会。","学习摄影、摄像、灯光和后期制作。","学习语言表达、声音控制和舞台表现。","学习视觉设计、数字创作和互动技术。"]},
+ {q:"如果要设计一款校园主题作品，你更倾向于？",o:["通过文字和信息呈现校园故事。","通过影视镜头展现校园生活。","通过角色、表演或故事呈现校园文化。","通过动画、视觉设计或数字技术呈现。"]},
+ {q:"你更喜欢哪种工作状态？",o:["搜集信息、调查研究、整理内容。","在拍摄现场与团队合作完成作品。","在镜头前、舞台上或录音室中表达。","进行创意构思、设计和项目策划。"]},
+ {q:"如果有机会学习一项新技能，你最想学？",o:["新闻采访、写作和信息核实。","摄影摄像、视频剪辑和影视制作。","配音、主持、表演和语言表达。","广告创意、品牌运营和视觉设计。"]},
+ {q:"对于未来的学习和发展，你最期待什么？",o:["通过媒体了解社会、传递信息。","创作能够打动观众的视听作品。","用表达和表演与更多人产生连接。","用创意、设计或技术创造新体验。"]}
+];
+const types = [
+ {name:"信息传播与策划型",desc:"你对信息、社会议题与传播策略有较高兴趣。你可能喜欢观察身边的变化，理解受众，并通过内容让信息产生价值。",majors:["新闻学","广播电视学","传播学","广告学","网络与新媒体","公共关系学"]},
+ {name:"视听影像创作型",desc:"你对画面、声音和影像表达有较高兴趣。比起单纯接收内容，你可能更享受亲手构思、拍摄和制作作品的过程。",majors:["广播电视编导","影视摄影与制作","摄影","电影制作相关方向"]},
+ {name:"语言表达与戏剧叙事型",desc:"你对语言、人物和故事表达有较高兴趣。你可能喜欢通过声音、表演或叙事与观众建立情感连接。",majors:["播音与主持艺术","表演","戏剧影视文学","戏剧影视导演"]},
+ {name:"数字创意与视觉技术型",desc:"你对创意设计、数字内容和新技术有较高兴趣。你可能喜欢探索新的视觉形式，并用创意和技术创造体验。",majors:["动画","数字媒体艺术","数字媒体技术","视觉传达设计"]}
+];
+let current=0, answers=Array(questions.length).fill(null);
+const letters=["A","B","C","D"];
+function show(id){["welcome","quiz","result"].forEach(x=>document.getElementById(x).classList.toggle("hide",x!==id));}
+function startQuiz(){current=0;answers.fill(null);show("quiz");renderQuestion();}
+function renderQuestion(){
+ const q=questions[current];
+ document.getElementById("counter").textContent=String(current+1).padStart(2,"0")+" / "+questions.length;
+ document.getElementById("qNumber").textContent="QUESTION "+String(current+1).padStart(2,"0");
+ document.getElementById("question").textContent=q.q;
+ document.getElementById("progress").style.width=((current+1)/questions.length*100)+"%";
+ const opts=document.getElementById("options");opts.innerHTML="";
+ q.o.forEach((label,i)=>{
+  const b=document.createElement("button");b.className="option"+(answers[current]===i?" selected":"");
+  b.innerHTML='<span class="opt-letter">'+letters[i]+'</span><span class="opt-text"></span>';
+  b.querySelector(".opt-text").textContent=label;
+  b.onclick=()=>{answers[current]=i;renderQuestion();};
+  opts.appendChild(b);
+ });
+ document.getElementById("prevBtn").style.visibility=current===0?"hidden":"visible";
+ const next=document.getElementById("nextBtn");
+ next.disabled=answers[current]===null;
+ next.textContent=current===questions.length-1?"查看测试结果 →":"下一题 →";
+}
+function previousQuestion(){if(current>0){current--;renderQuestion();}}
+function nextQuestion(){
+ if(answers[current]===null)return;
+ if(current<questions.length-1){current++;renderQuestion();}
+ else showResult();
+}
+function showResult(){
+ // 原型阶段：四个选项暂按四类兴趣方向累计，后续可替换为正式评分映射。
+ const scores=[0,0,0,0];answers.forEach(a=>scores[a]++);
+ const max=Math.max(...scores),winners=scores.map((s,i)=>s===max?i:-1).filter(i=>i>=0);
+ const winner=winners[0],type=types[winner];
+ document.getElementById("resultTitle").textContent=winners.length>1?"多元兴趣探索型":type.name;
+ document.getElementById("resultDesc").textContent=winners.length>1?
+  "你的选择呈现出多元兴趣倾向，可以结合不同方向继续探索。":type.desc;
+ const bars=document.getElementById("bars");bars.innerHTML="";
+ const names=["信息传播与策划","视听影像创作","语言表达与戏剧叙事","数字创意与视觉技术"];
+ scores.forEach((s,i)=>{
+  const row=document.createElement("div");row.className="bar-row";
+  row.innerHTML='<div class="bar-label"><span>'+names[i]+'</span><b>'+s+'/12</b></div><div class="bar"><span style="width:'+(s/12*100)+'%"></span></div>';
+  bars.appendChild(row);
+ });
+ const rec=document.getElementById("recommendations");rec.innerHTML="";
+ const chosen=winners.length>1?winners.flatMap(i=>types[i].majors.slice(0,3)):type.majors;
+ chosen.forEach(m=>{const span=document.createElement("span");span.className="tag";span.textContent=m;rec.appendChild(span);});
+ show("result");
+}
+function restartQuiz(){startQuiz();}
+</script>
+</body>
+</html>
