@@ -314,6 +314,39 @@ header {
   opacity: .9;
 }
 
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.contact-form-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 43px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--dark-red);
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: .2s;
+}
+
+.contact-form-link:hover {
+  background: #fff0ef;
+  transform: translateY(-1px);
+}
+
+.contact-hint {
+  margin-top: 10px;
+  font-size: 11px !important;
+  opacity: .82 !important;
+}
+
 footer {
   background: var(--dark-red);
   color: white;
@@ -404,11 +437,11 @@ footer {
         </summary>
         <div class="answer">
           <p>请详细阅读
-            <a href="https://mp.weixin.qq.com/s/AS03ZavasY0wa43Th4gjsg"_blank" rel="noopener">
+            <a href="https://mp.weixin.qq.com/s/AS03ZavasY0wa43Th4gjsg" target="_blank" rel="noopener noreferrer">
               浙江传媒学院本科招生简章2026
             </a>
             ，并通过
-            <a href="https://admission.cuz.edu.cn/Account/Login/"_blank" rel="noopener">
+            <a href="https://admission.cuz.edu.cn/Account/Login/" target="_blank" rel="noopener noreferrer">
               国际学生申请系统
             </a>
             提交材料。
@@ -574,7 +607,7 @@ footer {
         </summary>
         <div class="answer">
           <p>请详细阅读汉语言进修生
-            <a href="https://mp.weixin.qq.com/s/HXcDnlLRcoiqmhZ30BRqDA"_blank" rel="noopener">
+            <a href="https://mp.weixin.qq.com/s/HXcDnlLRcoiqmhZ30BRqDA" target="_blank" rel="noopener noreferrer">
               招生简章
             </a>
             后，通过在线申请系统提交材料。
@@ -608,7 +641,11 @@ footer {
 
   <section class="contact-box">
     <h2>还有其他问题？</h2>
-    <p>如果没有找到你想了解的内容，欢迎联系招生宣讲团队咨询。</p>
+    <p>如果你没有找到想了解的内容，欢迎填写下方问卷，告诉我们你关心的问题。我们会收集大家的咨询，并持续完善答疑内容。</p>
+    <div class="contact-actions">
+      <a class="contact-form-link" href="https://forms.gle/8dcEEdL8Ar29ahMx7" target="_blank" rel="noopener noreferrer">填写问题收集表 ↗</a>
+    </div>
+    <p class="contact-hint">问卷由 Google Forms 提供。如无法打开，请尝试更换网络环境。请勿在问卷中填写护照号码等敏感个人资料。</p>
   </section>
 
 </main>
