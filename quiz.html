@@ -3,25 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#11182f">
+<meta name="theme-color" content="#e61e3c">
 <title>浙传 · 专业兴趣探索</title>
 <style>
 :root{
-  --navy:#11182f;--navy2:#1d2850;--purple:#7568e8;
-  --blue:#6ea8ff;--ink:#18213b;--muted:#77809a;
-  --line:#e8ebf3;--paper:#fff;--bg:#f4f6fb;
+  --cuz-red:#e61e3c;--cuz-red-dark:#c0132e;--cuz-red-soft:rgba(230,30,60,.08);
+  --cuz-red-light:#fff2f4;--cuz-orange:#ff8c24;
+  --ink:#181c24;--muted:#5a6270;--line:#e8ecf2;--paper:#fff;--bg:#f5f6f8;
 }
 *{box-sizing:border-box}
 body{
   margin:0;min-height:100vh;font-family:Inter,-apple-system,BlinkMacSystemFont,
   "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);
-  background:var(--bg);
+  background-color:var(--bg);background-image:radial-gradient(#dce1e8 1px,transparent 1px);background-size:24px 24px;
 }
 button{font:inherit;cursor:pointer}
 .hero{
   min-height:260px;padding:26px 22px 76px;color:white;position:relative;overflow:hidden;
-  background:radial-gradient(circle at 85% 15%,#5e64bd 0,transparent 32%),
-  linear-gradient(135deg,#11182f 0%,#202c58 58%,#403c83 100%);
+  background:radial-gradient(circle at 85% 15%,#ff8c2440 0,transparent 32%),
+  linear-gradient(135deg,#c0132e 0%,#e61e3c 58%,#ff8c24 100%);
 }
 .hero:before,.hero:after{
   content:"";position:absolute;border:1px solid #ffffff20;border-radius:50%;
@@ -30,25 +30,25 @@ button{font:inherit;cursor:pointer}
 .hero:after{width:340px;height:340px;right:-130px;top:0}
 .nav{max-width:900px;margin:auto;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
 .brand{font-weight:750;letter-spacing:1px;font-size:15px}
-.brand small{display:block;font-size:10px;letter-spacing:2px;color:#c5c9e8;font-weight:500;margin-top:4px}
-.navtag{font-size:12px;color:#dce1ff;border:1px solid #ffffff45;border-radius:30px;padding:7px 12px}
+.brand small{display:block;font-size:10px;letter-spacing:2px;color:#ffe0e5;font-weight:500;margin-top:4px}
+.navtag{font-size:12px;color:#fff;border:1px solid #ffffff80;border-radius:30px;padding:7px 12px;background:#ffffff12}
 .hero-copy{max-width:900px;margin:38px auto 0;position:relative;z-index:1}
-.eyebrow{font-size:11px;letter-spacing:3px;color:#c2caff;font-weight:700}
+.eyebrow{font-size:11px;letter-spacing:3px;color:#ffe0b8;font-weight:700}
 .hero h1{font-size:clamp(30px,6vw,46px);line-height:1.15;margin:13px 0 12px;letter-spacing:1px}
-.hero p{font-size:14px;line-height:1.8;color:#d7dcf4;margin:0;max-width:520px}
+.hero p{font-size:14px;line-height:1.8;color:#fff0f1;margin:0;max-width:520px}
 main{max-width:760px;margin:-48px auto 50px;padding:0 18px;position:relative;z-index:2}
 .panel{
-  background:var(--paper);border:1px solid #e9ecf5;border-radius:22px;
-  box-shadow:0 18px 55px #17234a12;padding:clamp(22px,5vw,42px);
+  background:var(--paper);border:1px solid rgba(230,30,60,.10);border-radius:24px;
+  box-shadow:0 14px 36px rgba(24,28,36,.06);padding:clamp(22px,5vw,42px);
 }
-.kicker{font-size:11px;letter-spacing:2px;font-weight:800;color:#7770d9}
+.kicker{font-size:11px;letter-spacing:2px;font-weight:800;color:var(--cuz-red)}
 h2{font-size:25px;margin:12px 0 10px;letter-spacing:.2px}
 .intro{font-size:14px;line-height:1.85;color:#68728b;margin:0}
 .meta{display:flex;gap:10px;flex-wrap:wrap;margin:23px 0}
-.pill{font-size:12px;padding:8px 12px;border-radius:30px;background:#f1f2ff;color:#5e5ac4}
+.pill{font-size:12px;padding:8px 12px;border-radius:30px;background:var(--cuz-red-light);color:var(--cuz-red-dark)}
 .primary{
   border:0;border-radius:12px;padding:14px 22px;color:white;font-weight:700;
-  background:linear-gradient(110deg,#655fe0,#8275ed);box-shadow:0 8px 20px #7568e83b;
+  background:linear-gradient(110deg,var(--cuz-red-dark),var(--cuz-red) 70%,var(--cuz-orange));box-shadow:0 8px 20px rgba(230,30,60,.22);
   transition:.2s;min-width:150px
 }
 .primary:hover{transform:translateY(-2px);filter:brightness(1.04)}
@@ -56,10 +56,10 @@ h2{font-size:25px;margin:12px 0 10px;letter-spacing:.2px}
 .note{font-size:11px;color:#9299aa;line-height:1.7;margin-top:18px}
 .hide{display:none!important}
 .quiz-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
-.quiz-label{font-size:12px;color:#737c96;font-weight:650}
-.counter{font-size:12px;color:#7069d8;font-weight:750}
+.quiz-label{font-size:12px;color:#5a6270;font-weight:650}
+.counter{font-size:12px;color:var(--cuz-red);font-weight:750}
 .track{height:6px;background:#eff0f7;border-radius:20px;overflow:hidden;margin-bottom:32px}
-.fill{height:100%;width:0;background:linear-gradient(90deg,#7168e6,#82a5ff);border-radius:20px;transition:width .3s}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--cuz-red-dark),var(--cuz-red),var(--cuz-orange));border-radius:20px;transition:width .3s}
 .q-number{font-size:12px;color:#898fa4;letter-spacing:1.5px;font-weight:750}
 .question{font-size:clamp(21px,4vw,27px);line-height:1.5;margin:12px 0 8px}
 .q-hint{font-size:13px;color:#9299aa;margin-bottom:24px}
@@ -69,19 +69,19 @@ h2{font-size:25px;margin:12px 0 10px;letter-spacing:.2px}
   border:1px solid #e8eaf2;background:#fff;border-radius:14px;padding:16px;
   color:#303a56;transition:.18s;
 }
-.option:hover{border-color:#aaa4f0;background:#faf9ff}
-.option.selected{border:1.5px solid #7568e8;background:#f5f3ff;box-shadow:0 0 0 3px #7568e815}
+.option:hover{border-color:rgba(230,30,60,.45);background:#fff8f8}
+.option.selected{border:1.5px solid var(--cuz-red);background:var(--cuz-red-light);box-shadow:0 0 0 3px rgba(230,30,60,.10)}
 .opt-letter{
   width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
   background:#f0f1f8;color:#707995;font-size:13px;font-weight:800;flex-shrink:0
 }
-.selected .opt-letter{background:#7568e8;color:white}
+.selected .opt-letter{background:var(--cuz-red);color:white}
 .opt-text{font-size:14px;line-height:1.55}
 .quiz-actions{display:flex;justify-content:space-between;gap:12px;margin-top:28px}
 .quiz-actions button{min-width:115px}
 .result-top{text-align:center;padding:6px 0 22px}
-.result-icon{width:64px;height:64px;border-radius:20px;background:#f0efff;color:#7169df;display:grid;place-items:center;font-size:28px;margin:0 auto 18px}
-.result-type{font-size:12px;color:#7770d9;font-weight:800;letter-spacing:2px}
+.result-icon{width:64px;height:64px;border-radius:20px;background:var(--cuz-red-light);color:var(--cuz-red);display:grid;place-items:center;font-size:28px;margin:0 auto 18px}
+.result-type{font-size:12px;color:var(--cuz-red);font-weight:800;letter-spacing:2px}
 .result-top h2{font-size:30px;margin:10px 0}
 .result-desc{font-size:14px;line-height:1.8;color:#727b93;max-width:480px;margin:auto}
 .result-box{background:#f8f8fd;border:1px solid #ececf6;border-radius:16px;padding:20px;margin:20px 0}
@@ -89,9 +89,9 @@ h2{font-size:25px;margin:12px 0 10px;letter-spacing:.2px}
 .bar-row{margin:14px 0}
 .bar-label{display:flex;justify-content:space-between;font-size:12px;color:#5d6680;margin-bottom:8px}
 .bar{height:8px;border-radius:20px;background:#e9eaf3;overflow:hidden}
-.bar span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#7469e5,#8bb2ff)}
+.bar span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,var(--cuz-red-dark),var(--cuz-red),var(--cuz-orange))}
 .tags{display:flex;flex-wrap:wrap;gap:9px}
-.tag{background:#f0efff;color:#5f59c2;border-radius:30px;padding:9px 13px;font-size:12px}
+.tag{background:var(--cuz-red-light);color:var(--cuz-red-dark);border-radius:30px;padding:9px 13px;font-size:12px}
 .disclaimer{font-size:11px;color:#9299aa;line-height:1.8;margin:18px 0}
 footer{text-align:center;color:#9ba2b3;font-size:11px;padding:0 18px 30px}
 @media(max-width:520px){
@@ -108,7 +108,7 @@ footer{text-align:center;color:#9ba2b3;font-size:11px;padding:0 18px 30px}
 <header class="hero">
   <!-- 找到 quiz.html 的 <div class="nav"> 替換為以下內容 -->
 <div class="nav">
-  <div class="brand">浙传 · ZJCM<small>ZHEJIANG UNIVERSITY OF MEDIA AND COMMUNICATIONS</small></div>
+  <div class="brand">浙传 · CUZ<small> COMMUNICATION UNIVERSITY OF ZHEJIANG  </small></div>
   <a href="index.html" class="navtag" style="text-decoration:none;">← 返回宣讲主页</a>
 </div>
 </header>
@@ -160,7 +160,6 @@ footer{text-align:center;color:#9ba2b3;font-size:11px;padding:0 18px 30px}
       <div class="tags" id="recommendations"></div>
     </div>
     <p class="disclaimer">本测评根据答题选择生成，仅用于帮助了解传媒相关专业方向，不代表个人实际能力、专业录取要求或未来职业发展。具体招生专业及报考条件以浙江传媒学院当年度官方招生信息为准。</p>
-    <button class="primary" onclick="restartQuiz()">重新测试 ↻</button>
     <div style="display:flex; gap:12px; flex-wrap:wrap;">
       <button class="primary" onclick="restartQuiz()">重新测试 ↻</button>
       <a href="index.html#guide" class="secondary" style="text-decoration:none; display:inline-flex; align-items:center;">查看对应专业招生指南 →</a>

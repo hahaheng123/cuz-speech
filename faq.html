@@ -1,0 +1,675 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>招生常见问题 · 浙江传媒学院</title>
+
+<style>
+:root {
+  --red: #c92732;
+  --dark-red: #a91d29;
+  --orange: #f18445;
+  --light-red: #fff0ef;
+  --bg: #f8f7f5;
+  --text: #292929;
+  --muted: #858585;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Microsoft YaHei", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(#eadfdb .7px, transparent .7px),
+    var(--bg);
+  background-size: 18px 18px;
+  line-height: 1.8;
+}
+
+header {
+  height: 68px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255,255,255,.96);
+  border-bottom: 1px solid #eee;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(10px);
+}
+
+.logo {
+  color: var(--red);
+  font-size: 18px;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.back {
+  color: var(--red);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 900px;
+  margin: 45px auto 70px;
+  padding: 0 22px;
+}
+
+.hero {
+  margin-bottom: 30px;
+}
+
+.eyebrow {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 30px;
+  background: var(--light-red);
+  color: var(--red);
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 13px;
+}
+
+.hero h1 {
+  color: var(--dark-red);
+  font-size: clamp(29px, 5vw, 40px);
+  margin-bottom: 8px;
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* 搜索框 */
+.search-box {
+  position: relative;
+  margin-bottom: 22px;
+}
+
+.search-box input {
+  width: 100%;
+  height: 54px;
+  padding: 0 20px 0 48px;
+  border: 1px solid #eadcda;
+  border-radius: 14px;
+  background: white;
+  outline: none;
+  font-size: 14px;
+  transition: .2s;
+}
+
+.search-box input:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px #c9273212;
+}
+
+.search-icon {
+  position: absolute;
+  left: 18px;
+  top: 14px;
+  font-size: 19px;
+  color: var(--red);
+}
+
+/* 分类 */
+.filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.filter-btn {
+  border: 1px solid #eadada;
+  background: white;
+  color: #777;
+  border-radius: 30px;
+  padding: 8px 16px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  color: white;
+  background: var(--red);
+  border-color: var(--red);
+}
+
+/* 问题列表 */
+.faq-group {
+  margin-bottom: 30px;
+}
+
+.group-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 13px;
+  color: var(--dark-red);
+  font-size: 19px;
+}
+
+.group-title::before {
+  content: "";
+  width: 4px;
+  height: 21px;
+  background: linear-gradient(var(--red), var(--orange));
+  border-radius: 5px;
+}
+
+.group-count {
+  font-size: 11px;
+  color: #999;
+  font-weight: normal;
+}
+
+.faq-item {
+  background: white;
+  border: 1px solid #eee4e1;
+  border-radius: 14px;
+  margin-bottom: 11px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(80,35,25,.035);
+  transition: .2s;
+}
+
+.faq-item[open] {
+  border-color: #e5b5b5;
+  box-shadow: 0 7px 20px rgba(160,40,40,.06);
+}
+
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 17px 19px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.question-number {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--light-red);
+  color: var(--red);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.question-text {
+  flex: 1;
+}
+
+.arrow {
+  color: var(--red);
+  font-size: 18px;
+  transition: transform .2s;
+}
+
+.faq-item[open] .arrow {
+  transform: rotate(180deg);
+}
+
+.answer {
+  padding: 0 20px 20px 62px;
+  color: #666;
+  font-size: 14px;
+  border-top: 1px solid #f5eeee;
+  margin: 0 15px;
+  padding-top: 15px;
+  white-space: normal;
+}
+
+.answer p {
+  margin-bottom: 9px;
+}
+
+.answer ol {
+  padding-left: 20px;
+  margin: 8px 0;
+}
+
+.answer li {
+  margin-bottom: 6px;
+}
+
+.answer a {
+  color: var(--red);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.answer a:hover {
+  text-decoration: underline;
+}
+
+.no-result {
+  display: none;
+  text-align: center;
+  background: white;
+  border: 1px solid #eee4e1;
+  border-radius: 15px;
+  padding: 35px 20px;
+  color: #888;
+  font-size: 14px;
+}
+
+.no-result strong {
+  display: block;
+  color: var(--red);
+  font-size: 17px;
+  margin-bottom: 7px;
+}
+
+.notice {
+  margin-top: 30px;
+  padding: 17px 20px;
+  background: #fff5ef;
+  border-left: 3px solid var(--orange);
+  border-radius: 0 10px 10px 0;
+  color: #94634e;
+  font-size: 12px;
+}
+
+.contact-box {
+  margin-top: 25px;
+  padding: 25px;
+  border-radius: 17px;
+  background: linear-gradient(110deg, #bd2035, #e65c43);
+  color: white;
+}
+
+.contact-box h2 {
+  font-size: 19px;
+  margin-bottom: 5px;
+}
+
+.contact-box p {
+  font-size: 13px;
+  opacity: .9;
+}
+
+footer {
+  background: var(--dark-red);
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+  font-size: 12px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media(max-width: 600px) {
+  header {
+    padding: 0 17px;
+  }
+
+  .container {
+    margin-top: 30px;
+    padding: 0 15px;
+  }
+
+  .faq-item summary {
+    padding: 15px 13px;
+    gap: 10px;
+  }
+
+  .answer {
+    padding-left: 15px;
+    margin: 0 12px;
+  }
+
+  .filters {
+    gap: 7px;
+  }
+
+  .filter-btn {
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html" class="logo">CUZ · 招生答疑</a>
+  <a href="index.html" class="back">← 返回首页</a>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <span class="eyebrow">FREQUENTLY ASKED QUESTIONS</span>
+    <h1>招生常见问题</h1>
+    <p>关于申请、材料、录取与校园生活，你想了解的都在这里。</p>
+  </section>
+
+  <div class="search-box">
+    <span class="search-icon">⌕</span>
+    <input
+      type="search"
+      id="faqSearch"
+      placeholder="搜索关键词，例如：HSK、住宿、学费、录取……"
+      aria-label="搜索常见问题"
+    >
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all">全部问题</button>
+    <button class="filter-btn" data-filter="undergraduate">本科申请</button>
+    <button class="filter-btn" data-filter="master">硕士研究生</button>
+    <button class="filter-btn" data-filter="language">汉语进修</button>
+  </div>
+
+  <div id="faqList">
+
+    <!-- 本科申请 -->
+    <section class="faq-group" data-category="undergraduate">
+      <h2 class="group-title">本科申请 <span class="group-count">01—11</span></h2>
+
+      <details class="faq-item">
+        <summary>
+          <span class="question-number">01</span>
+          <span class="question-text">我想要到浙江传媒学院学习本科，怎样申请？</span>
+          <span class="arrow">⌄</span>
+        </summary>
+        <div class="answer">
+          <p>请详细阅读
+            <a href="https://mp.weixin.qq.com/s/AS03ZavasY0wa43Th4gjsg"_blank" rel="noopener">
+              浙江传媒学院本科招生简章2026
+            </a>
+            ，并通过
+            <a href="https://admission.cuz.edu.cn/Account/Login/"_blank" rel="noopener">
+              国际学生申请系统
+            </a>
+            提交材料。
+          </p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>
+          <span class="question-number">02</span>
+          <span class="question-text">申请时我是否需要提交健康检查表？</span>
+          <span class="arrow">⌄</span>
+        </summary>
+        <div class="answer">
+          <p>申请浙江传媒学院国际本科生项目时，需要提交6个月内的《外国人体格检查表》，表格可在申请系统中下载。</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>
+          <span class="question-number">03</span>
+          <span class="question-text">我提交了申请后，多久能知道是否被录取？</span>
+          <span class="arrow">⌄</span>
+        </summary>
+        <div class="answer">
+          <p>学校将根据学生高中阶段成绩、语言水平、作品打分（个别专业）、面试情况等择优录取，分批确定预录取学生名单。申请人可登录浙江传媒学院国际学生申请系统查询审核结果。</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>
+          <span class="question-number">04</span>
+          <span class="question-text">怎样申请校内住宿？</span>
+          <span class="arrow">⌄</span>
+        </summary>
+        <div class="answer">
+          <p>无需提出申请，录取学生缴纳住宿费用后，都会被安排在校内住宿。</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>
+          <span class="question-number">05</span>
+          <span class="question-text">浙江传媒学院国际本科生的申请资格是怎样的？</span>
+          <span class="arrow">⌄</span>
+        </summary>
+        <div class="answer">
+          <p>1）申请人年龄须满18周岁及以上。</p>
+          <p>2）学士学位申请人须具有高中毕业证书。</p>
+          <p>3）汉语要求：通过HSK（汉语水平考试）4级或具有相当水平（马来西亚华文独中高中毕业生可提供 UEC 考试成绩单，中文成绩合格的申请者，可免于HSK考试。其他马来西亚籍申请者须满足上述HSK语言水平要求）。</p>
+          <p>4）非中国籍，持外国有效普通护照的对华友好公民；父母双方或一方为中国公民并定居在外国，本人出生时即具有外国国籍，不具有中国国籍，其作为外国留学生申请者，必须持有有效外国护照或国籍证明文件4年（含）以上，且最近四年（截止入学年度的4月30日前）之内有在国外实际居住2年以上的记录（一年中实际在国外居住满9个月可按一年计算，以入境和出境签章为准）；对于中国大陆（内地）、香港特别行政区、澳门特别行政区和台湾地区居民在移民并获得外国国籍后作为外国留学生申请者，必须持有有效外国护照或国籍证明文件4年（含）以上，且最近四年（截止入学年度的4月30日前）之内有在国外实际居住2年以上的记录（一年中实际在国外居住满9个月可按一年计算，以入境和出境签章为准）。</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>
+          <span class="question-number">06</span>
+          <span class="question-text">申请者需要参加入学考试吗？</span>
+          <span class="arrow">⌄</span>
+        </summary>
+        <div class="answer">
+          <p>浙江传媒学院将根据情况对申请人进行简历筛选、面试，具体安排会通过邮件通知申请人。</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>
+          <span class="question-number">07</span>
+          <span class="question-text">浙江传媒学院接收转学或插班国际学生吗？</span>
+          <span class="arrow">⌄</span>
+        </summary>
+        <div class="answer">
+          <p>暂不接收。</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>
+          <span class="question-number">08</span>
+          <span class="question-text">如何填报专业志愿？</span>
+          <span class="arrow">⌄</span>
+        </summary>
+        <div class="answer">
+          <p>请仔细阅读
+            <a href="YOUR_UNDERGRADUATE_GUIDE_URL" target="_blank" rel="noopener">
+              招生简章
+            </a>
+            中的招生专业目录，根据自己的兴趣和相关专业的招生要求、注意事项进行填报，确保符合各项要求。
+          </p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>
+          <span class="question-number">09</span>
+          <span class="question-text">收到预录取通知书后，我需要做什么？</span>
+          <span class="arrow">⌄</span>
+        </summary>
+        <div class="answer">
+          <p>预录取学生在规定时间内需按照相关规定和过程缴纳第一年学费，相关通知将由学校发布。如遇缴纳问题者，请及时联系相关负责人上报情况。学生如未能在规定时间内预交学费，将被取消预录取资格。</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>
+          <span class="question-number">10</span>
+          <span class="question-text">什么时候可以收到录取材料？</span>
+          <span class="arrow">⌄</span>
+        </summary>
+        <div class="answer">
+          <p>我校确认收到预交学费后，预计在1个月内向正式录取的学生发送《录取通知书》、《外国留学人员来华签证申请表》等录取材料。材料电子版通过邮箱发送，请确保申请时填写的邮箱准确有效。</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>
+          <span class="question-number">11</span>
+          <span class="question-text">本科生的学制是多久？</span>
+          <span class="arrow">⌄</span>
+        </summary>
+        <div class="answer">
+          <p>本科生学制为4年，具体请以录取通知书为准。</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- 硕士研究生 -->
+    <section class="faq-group" data-category="master">
+      <h2 class="group-title">硕士研究生 <span class="group-count">13—14</span></h2>
+
+      <details class="faq-item">
+        <summary>
+          <span class="question-number">13</span>
+          <span class="question-text">硕士研究生的学制是多久？</span>
+          <span class="arrow">⌄</span>
+        </summary>
+        <div class="answer">
+          <p>硕士研究生为3年，具体请以录取通知书为准。</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>
+          <span class="question-number">14</span>
+          <span class="question-text">硕士研究生的学费和住宿费需要缴纳吗？应该什么时候缴纳？</span>
+          <span class="arrow">⌄</span>
+        </summary>
+        <div class="answer">
+          <p>预录取的硕士研究生，在收到预录取通知书后，请在规定时间内需按照相关规定和过程缴纳第一年学费和住宿费，相关通知将由学校发布。如遇缴纳问题者，请及时联系相关负责人上报情况。学生如未能在规定时间内预交学费，将被取消预录取资格。</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- 汉语进修 -->
+    <section class="faq-group" data-category="language">
+      <h2 class="group-title">汉语进修 <span class="group-count">15—16</span></h2>
+
+      <details class="faq-item">
+        <summary>
+          <span class="question-number">15</span>
+          <span class="question-text">我怎样申请到浙江传媒学院学习汉语？</span>
+          <span class="arrow">⌄</span>
+        </summary>
+        <div class="answer">
+          <p>请详细阅读汉语言进修生
+            <a href="https://mp.weixin.qq.com/s/HXcDnlLRcoiqmhZ30BRqDA"_blank" rel="noopener">
+              招生简章
+            </a>
+            后，通过在线申请系统提交材料。
+          </p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>
+          <span class="question-number">16</span>
+          <span class="question-text">汉语进修生新生的学费和住宿费应该什么时候缴纳？</span>
+          <span class="arrow">⌄</span>
+        </summary>
+        <div class="answer">
+          <p>汉语言进修新生应在被预录取后，在规定时间内需按照相关规定和过程缴纳学费及住宿费，相关通知将由学校发布。如遇缴纳问题者，请及时联系相关负责人上报情况。学生如未能在规定时间内预交学费，将被取消预录取资格。</p>
+        </div>
+      </details>
+    </section>
+
+  </div>
+
+  <div class="no-result" id="noResult">
+    <strong>没有找到相关问题</strong>
+    <p>试试更换关键词，例如「申请」「住宿」「HSK」或「学费」。</p>
+  </div>
+
+  <div class="notice">
+    <strong>温馨提示：</strong>
+    本页面常见问题内容根据招生问答资料整理。具体申请条件、材料、费用及时间安排，请以浙江传媒学院当年度官方招生简章和通知为准。
+  </div>
+
+  <section class="contact-box">
+    <h2>还有其他问题？</h2>
+    <p>如果没有找到你想了解的内容，欢迎联系招生宣讲团队咨询。</p>
+  </section>
+
+</main>
+
+<footer>
+  浙江传媒学院 · 回母校招生宣讲专项
+  <br>
+  CUZ ADMISSION © 2026
+</footer>
+
+<script>
+const searchInput = document.getElementById("faqSearch");
+const filterButtons = document.querySelectorAll(".filter-btn");
+const groups = document.querySelectorAll(".faq-group");
+const noResult = document.getElementById("noResult");
+
+let currentFilter = "all";
+
+function filterFAQs() {
+  const keyword = searchInput.value.trim().toLowerCase();
+  let visibleCount = 0;
+
+  groups.forEach(group => {
+    const category = group.dataset.category;
+    const categoryMatch =
+      currentFilter === "all" || currentFilter === category;
+
+    const items = group.querySelectorAll(".faq-item");
+    let groupCount = 0;
+
+    items.forEach(item => {
+      const text = item.textContent.toLowerCase();
+      const keywordMatch = !keyword || text.includes(keyword);
+      const visible = categoryMatch && keywordMatch;
+
+      item.classList.toggle("hidden", !visible);
+
+      if (visible) {
+        groupCount++;
+        visibleCount++;
+      }
+    });
+
+    group.classList.toggle("hidden", groupCount === 0);
+  });
+
+  noResult.style.display = visibleCount === 0 ? "block" : "none";
+}
+
+searchInput.addEventListener("input", filterFAQs);
+
+filterButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    filterButtons.forEach(btn => btn.classList.remove("active"));
+    button.classList.add("active");
+
+    currentFilter = button.dataset.filter;
+    filterFAQs();
+  });
+});
+</script>
+
+</body>
+</html>

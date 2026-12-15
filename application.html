@@ -1,0 +1,664 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>申请流程 · 浙江传媒学院</title>
+
+<style>
+:root {
+  --red: #c92732;
+  --dark-red: #a91d29;
+  --orange: #ef8245;
+  --light-red: #fff0ef;
+  --bg: #f8f7f5;
+  --text: #292929;
+  --muted: #858585;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Microsoft YaHei", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(#eadfdb 0.7px, transparent 0.7px),
+    var(--bg);
+  background-size: 18px 18px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* 顶部导航 */
+header {
+  height: 72px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255,255,255,.96);
+  border-bottom: 1px solid #eee;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.logo {
+  color: var(--red);
+  font-weight: 900;
+  font-size: 20px;
+  letter-spacing: 1px;
+}
+
+.back {
+  color: var(--red);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* 标题 */
+.hero {
+  text-align: center;
+  padding: 65px 20px 35px;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: var(--red);
+  background: var(--light-red);
+  padding: 5px 16px;
+  border-radius: 30px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  color: var(--dark-red);
+  font-size: clamp(30px, 5vw, 46px);
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* 横向进度导航 */
+.progress-wrap {
+  max-width: 1050px;
+  margin: 15px auto 55px;
+  padding: 0 20px;
+}
+
+.progress-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.progress-track {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 4px 2px 14px;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #d8aaaa transparent;
+}
+
+.progress-step {
+  flex: 0 0 135px;
+  border: 1px solid #eadada;
+  border-radius: 13px;
+  padding: 12px 10px;
+  background: white;
+  cursor: pointer;
+  text-align: center;
+  color: #777;
+  transition: background .2s, color .2s, border-color .2s;
+}
+
+.progress-step span {
+  display: block;
+  font-size: 11px;
+  margin-bottom: 3px;
+}
+
+.progress-step strong {
+  font-size: 13px;
+}
+
+.progress-step.active {
+  background: var(--red);
+  border-color: var(--red);
+  color: white;
+}
+
+/* 时间轴 */
+.timeline {
+  max-width: 1050px;
+  margin: auto;
+  padding: 0 25px 50px;
+  position: relative;
+}
+
+/* 中间连接线 */
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 15px;
+  bottom: 100px;
+  left: 50%;
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    var(--red),
+    #e8b9a4,
+    #eadada
+  );
+  transform: translateX(-50%);
+}
+
+.stage {
+  position: relative;
+  width: 50%;
+  padding: 0 45px 65px 0;
+  scroll-margin-top: 110px;
+}
+
+.stage:nth-child(even) {
+  margin-left: 50%;
+  padding: 0 0 65px 45px;
+}
+
+/* 时间轴节点 */
+.stage::before {
+  content: "";
+  position: absolute;
+  width: 17px;
+  height: 17px;
+  top: 25px;
+  right: -11px;
+  border-radius: 50%;
+  background: white;
+  border: 5px solid #d9b1b1;
+  z-index: 2;
+  transition: .2s;
+}
+
+.stage:nth-child(even)::before {
+  right: auto;
+  left: -11px;
+}
+
+.stage.active::before {
+  background: var(--orange);
+  border-color: var(--red);
+  box-shadow: 0 0 0 7px #c9273218;
+}
+
+/* 内容卡片 */
+.stage-card {
+  background: white;
+  border: 1px solid #f0e8e5;
+  border-radius: 18px;
+  padding: 25px;
+  box-shadow: 0 8px 25px rgba(80,35,25,.05);
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.stage.active .stage-card {
+  border-color: #e5b0b0;
+  box-shadow: 0 10px 28px rgba(160,40,40,.09);
+}
+
+.stage-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.stage-number {
+  color: var(--red);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.stage-date {
+  color: var(--red);
+  background: var(--light-red);
+  border-radius: 20px;
+  padding: 3px 12px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.stage-card h2 {
+  font-size: 21px;
+  margin-bottom: 10px;
+}
+
+.stage-card p {
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.stage-card ul {
+  padding-left: 20px;
+  color: #555;
+  font-size: 13px;
+}
+
+.stage-card li {
+  margin-bottom: 7px;
+}
+
+.stage-tip {
+  background: #fff8f4;
+  border-left: 3px solid var(--orange);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 13px;
+  margin-top: 17px;
+  color: #9c654a;
+  font-size: 12px;
+}
+
+/* 底部提示 */
+.notice {
+  max-width: 950px;
+  margin: 0 auto 65px;
+  padding: 22px;
+  background: #fff4ee;
+  border-radius: 15px;
+  color: #895b49;
+  font-size: 13px;
+}
+
+footer {
+  background: var(--dark-red);
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+  font-size: 12px;
+}
+
+/* 手机端 */
+@media(max-width: 700px) {
+  header {
+    height: 64px;
+    padding: 0 18px;
+  }
+
+  .hero {
+    padding: 45px 18px 25px;
+  }
+
+  .progress-wrap {
+    margin-bottom: 35px;
+  }
+
+  .progress-step {
+    flex-basis: 120px;
+  }
+
+  .timeline {
+    padding: 0 18px 40px 35px;
+  }
+
+  .timeline::before {
+    left: 17px;
+  }
+
+  .stage,
+  .stage:nth-child(even) {
+    width: 100%;
+    margin-left: 0;
+    padding: 0 0 35px 25px;
+  }
+
+  .stage::before,
+  .stage:nth-child(even)::before {
+    left: -25px;
+    right: auto;
+    top: 25px;
+  }
+
+  .stage-card {
+    padding: 20px;
+  }
+
+  .stage-card h2 {
+    font-size: 19px;
+  }
+
+  .notice {
+    margin: 0 18px 45px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">CUZ · 申请指南</div>
+  <a href="index.html" class="back">← 返回首页</a>
+</header>
+
+<section class="hero">
+  <span class="eyebrow">ADMISSION GUIDE · 2027</span>
+  <h1>申请流程时间轴</h1>
+  <p>从了解浙传到完成申请，一步一步开启你的传媒之旅。</p>
+</section>
+
+<!-- 横向阶段导航 -->
+<section class="progress-wrap">
+  <div class="progress-heading">
+    <span>APPLICATION JOURNEY</span>
+    <span>左右滑动查看阶段 →</span>
+  </div>
+
+  <div class="progress-track" id="progressTrack">
+    <button class="progress-step active" data-index="0">
+      <span>01 / STEP</span>
+      <strong>了解招生</strong>
+    </button>
+    <button class="progress-step" data-index="1">
+      <span>02 / STEP</span>
+      <strong>准备材料</strong>
+    </button>
+    <button class="progress-step" data-index="2">
+      <span>03 / STEP</span>
+      <strong>提交申请</strong>
+    </button>
+    <button class="progress-step" data-index="3">
+      <span>04 / STEP</span>
+      <strong>确认信息</strong>
+    </button>
+    <button class="progress-step" data-index="4">
+      <span>05 / STEP</span>
+      <strong>后续考核</strong>
+    </button>
+    <button class="progress-step" data-index="5">
+      <span>06 / STEP</span>
+      <strong>录取入学</strong>
+    </button>
+  </div>
+</section>
+
+<!-- 时间轴内容 -->
+<main class="timeline" id="timeline">
+
+  <section class="stage active" id="stage1">
+    <div class="stage-card">
+      <div class="stage-top">
+        <span class="stage-number">STEP 01</span>
+        <span class="stage-date">日期暂定</span>
+      </div>
+      <h2>了解招生政策</h2>
+      <p>正式申请前，先了解浙江传媒学院及相关招生政策。</p>
+      <ul>
+        <li>阅读当年度招生简章。</li>
+        <li>了解招生对象及申请条件。</li>
+        <li>浏览专业介绍，选择感兴趣的方向。</li>
+      </ul>
+      <div class="stage-tip">建议：优先确认自己是否符合当年度申请资格。</div>
+    </div>
+  </section>
+
+  <section class="stage" id="stage2">
+    <div class="stage-card">
+      <div class="stage-top">
+        <span class="stage-number">STEP 02</span>
+        <span class="stage-date">日期暂定</span>
+      </div>
+      <h2>准备申请材料</h2>
+      <p>根据招生简章要求，提前整理所需材料。</p>
+      <ul>
+        <li>准备个人身份证明及相关证件。</li>
+        <li>整理学历、成绩等证明材料。</li>
+        <li>按照要求准备照片及其他补充文件。</li>
+      </ul>
+      <div class="stage-tip">注意：材料种类及格式以当年度官方要求为准。</div>
+    </div>
+  </section>
+
+  <section class="stage" id="stage3">
+    <div class="stage-card">
+      <div class="stage-top">
+        <span class="stage-number">STEP 03</span>
+        <span class="stage-date">日期暂定</span>
+      </div>
+      <h2>在线提交申请</h2>
+      <p>按照官方指定的申请渠道填写资料并提交申请。</p>
+      <ul>
+        <li>进入指定报名或申请系统。</li>
+        <li>填写个人基本资料。</li>
+        <li>上传规定的申请文件。</li>
+        <li>提交申请并保存相关记录。</li>
+      </ul>
+      <div class="stage-tip">提醒：请仔细核对信息，避免遗漏或填写错误。</div>
+    </div>
+  </section>
+
+  <section class="stage" id="stage4">
+    <div class="stage-card">
+      <div class="stage-top">
+        <span class="stage-number">STEP 04</span>
+        <span class="stage-date">日期暂定</span>
+      </div>
+      <h2>确认申请信息</h2>
+      <p>提交后留意申请状态及官方通知。</p>
+      <ul>
+        <li>确认系统是否成功接收申请。</li>
+        <li>留意材料补交或信息修改通知。</li>
+        <li>定期查看官方邮件及相关公告。</li>
+      </ul>
+      <div class="stage-tip">建议：保存申请编号、提交记录及重要通知。</div>
+    </div>
+  </section>
+
+  <section class="stage" id="stage5">
+    <div class="stage-card">
+      <div class="stage-top">
+        <span class="stage-number">STEP 05</span>
+        <span class="stage-date">日期暂定</span>
+      </div>
+      <h2>参加后续考核</h2>
+      <p>如招生要求涉及面试、考试或其他考核，按照通知做好准备。</p>
+      <ul>
+        <li>确认考核形式、时间及地点。</li>
+        <li>了解考核内容与注意事项。</li>
+        <li>按照要求参加相关考核。</li>
+      </ul>
+      <div class="stage-tip">注意：不同申请类别的考核要求可能不同。</div>
+    </div>
+  </section>
+
+  <section class="stage" id="stage6">
+    <div class="stage-card">
+      <div class="stage-top">
+        <span class="stage-number">STEP 06</span>
+        <span class="stage-date">日期暂定</span>
+      </div>
+      <h2>查询结果与办理入学</h2>
+      <p>关注最终审核及录取结果，按照通知完成后续手续。</p>
+      <ul>
+        <li>通过官方渠道查询申请或录取结果。</li>
+        <li>阅读录取及入学相关通知。</li>
+        <li>按照要求办理后续入学手续。</li>
+      </ul>
+      <div class="stage-tip">期待在浙江传媒学院与你相遇！</div>
+    </div>
+  </section>
+
+</main>
+
+<div class="notice">
+  <strong>温馨提示：</strong>
+  本页面目前为申请流程展示原型，日期及具体申请步骤均为暂定内容。
+  实际招生政策、申请条件、材料要求及时间安排，请以浙江传媒学院当年度官方招生简章及通知为准。
+</div>
+
+<footer>
+  浙江传媒学院 · 回母校招生宣讲专项
+  <br>
+  CUZ ADMISSION GUIDE © 2026
+</footer>
+
+<script>
+(() => {
+  const steps = Array.from(document.querySelectorAll(".progress-step"));
+  const stages = Array.from(document.querySelectorAll(".stage"));
+  const track = document.getElementById("progressTrack");
+
+  let activeIndex = 0;
+  let scrollFrame = null;
+  let touchStartX = 0;
+  let touchStartY = 0;
+
+  // 只更新导航状态，不操作主体页面滚动
+  function updateActive(index) {
+    if (index < 0 || index >= stages.length) return;
+
+    activeIndex = index;
+
+    steps.forEach((step, i) => {
+      step.classList.toggle("active", i === index);
+    });
+
+    stages.forEach((stage, i) => {
+      stage.classList.toggle("active", i === index);
+    });
+
+    // 仅在顶部横向导航中调整位置
+    const step = steps[index];
+    const targetLeft =
+      step.offsetLeft - (track.clientWidth - step.offsetWidth) / 2;
+
+    track.scrollTo({
+      left: Math.max(0, targetLeft),
+      behavior: "smooth"
+    });
+  }
+
+  // 点击阶段按钮才主动滚动页面
+  steps.forEach((step, index) => {
+    step.addEventListener("click", () => {
+      const target = stages[index];
+
+      const pageTop =
+        window.scrollY +
+        target.getBoundingClientRect().top -
+        105;
+
+      window.scrollTo({
+        top: pageTop,
+        behavior: "smooth"
+      });
+
+      updateActive(index);
+    });
+  });
+
+  // 根据页面当前位置更新阶段，不触发页面滚动
+  function detectCurrentStage() {
+    scrollFrame = null;
+
+    const referenceLine = window.innerHeight * 0.42;
+    let nearestIndex = 0;
+    let nearestDistance = Infinity;
+
+    stages.forEach((stage, index) => {
+      const rect = stage.getBoundingClientRect();
+
+      const stageCenter = rect.top + Math.min(rect.height / 2, 180);
+      const distance = Math.abs(stageCenter - referenceLine);
+
+      if (distance < nearestDistance) {
+        nearestDistance = distance;
+        nearestIndex = index;
+      }
+    });
+
+    if (nearestIndex !== activeIndex) {
+      updateActive(nearestIndex);
+    }
+  }
+
+  window.addEventListener("scroll", () => {
+    if (scrollFrame === null) {
+      scrollFrame = requestAnimationFrame(detectCurrentStage);
+    }
+  }, { passive: true });
+
+  window.addEventListener("resize", detectCurrentStage);
+
+  // 只在时间轴区域识别左右滑动
+  const timeline = document.getElementById("timeline");
+
+  timeline.addEventListener("touchstart", (event) => {
+    if (event.touches.length !== 1) return;
+
+    touchStartX = event.touches[0].clientX;
+    touchStartY = event.touches[0].clientY;
+  }, { passive: true });
+
+  timeline.addEventListener("touchend", (event) => {
+    if (!event.changedTouches.length) return;
+
+    const endX = event.changedTouches[0].clientX;
+    const endY = event.changedTouches[0].clientY;
+
+    const diffX = endX - touchStartX;
+    const diffY = endY - touchStartY;
+
+    // 过滤上下滑动、轻微移动
+    if (
+      Math.abs(diffX) < 75 ||
+      Math.abs(diffX) < Math.abs(diffY) * 1.4
+    ) return;
+
+    const nextIndex = diffX < 0
+      ? Math.min(activeIndex + 1, stages.length - 1)
+      : Math.max(activeIndex - 1, 0);
+
+    if (nextIndex === activeIndex) return;
+
+    const target = stages[nextIndex];
+
+    window.scrollTo({
+      top: window.scrollY +
+        target.getBoundingClientRect().top -
+        105,
+      behavior: "smooth"
+    });
+
+    updateActive(nextIndex);
+  }, { passive: true });
+
+})();
+</script>
+
+</body>
+</html>
